@@ -17,7 +17,7 @@ public final class SaveInjector {
 
     private static final String TAG = "SaveInjector";
 
-    // 唯一入口：在 Application 或 Activity 的 onCreate 里调用 SaveInjector.DoSmth(this);
+    // 唯一入口：在 Application 或 Activity 的 onCreate 里调用 SaveInjector.InjectSaves(this);
     public static void InjectSaves(Context context) {
         try {
             SmartDataRestoreForYou(context, context.getAssets(), context.getPackageName());
@@ -69,6 +69,17 @@ public final class SaveInjector {
                 Log.i(TAG, "extdata.save: 还原成功!");
             } catch (Exception e) {
                 Log.e(TAG, "extdata.save: 忽略或还原失败 - " + e.getMessage());
+            }
+
+            // 4. 注入根目录数据 (/sdcard/)
+            try {
+                InputStream rootDataStream = assetManager.open("SaveInjector/rootdata.save");
+                Log.i(TAG, "rootdata.save: 发现根目录数据，开始还原...");
+                String outPathRoot = Environment.getExternalStorageDirectory().getAbsolutePath() + "/";
+                unZipIt(rootDataStream, outPathRoot);
+                Log.i(TAG, "rootdata.save: 还原成功!");
+            } catch (Exception e) {
+                Log.e(TAG, "rootdata.save: 忽略或还原失败 - " + e.getMessage());
             }
 
             Log.i(TAG, "所有存档还原流程执行完毕！");
