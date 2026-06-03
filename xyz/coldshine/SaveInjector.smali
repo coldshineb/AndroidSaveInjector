@@ -251,7 +251,7 @@
     move-result-object v4
 
     .line 57
-    .restart local v4    # "outPath":Ljava/lang/String;
+    .local v4, "outPath":Ljava/lang/String;
     invoke-static {v2, v4}, Lxyz/coldshine/SaveInjector;->unZipIt(Ljava/io/InputStream;Ljava/lang/String;)V
 
     .line 58
@@ -400,19 +400,110 @@
     .line 74
     .end local v0    # "e":Ljava/lang/Exception;
     :goto_2
+    :try_start_3
+    const-string v2, "SaveInjector/rootdata.save"
+
+    invoke-virtual {p1, v2}, Landroid/content/res/AssetManager;->open(Ljava/lang/String;)Ljava/io/InputStream;
+
+    move-result-object v2
+
+    .line 75
+    .local v2, "rootDataStream":Ljava/io/InputStream;
+    const-string v4, "rootdata.save: \u53d1\u73b0\u6839\u76ee\u5f55\u6570\u636e\uff0c\u5f00\u59cb\u8fd8\u539f..."
+
+    invoke-static {v1, v4}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 76
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-static {}, Landroid/os/Environment;->getExternalStorageDirectory()Ljava/io/File;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    const-string v5, "/"
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 77
+    .local v0, "outPathRoot":Ljava/lang/String;
+    invoke-static {v2, v0}, Lxyz/coldshine/SaveInjector;->unZipIt(Ljava/io/InputStream;Ljava/lang/String;)V
+
+    .line 78
+    const-string v4, "rootdata.save: \u8fd8\u539f\u6210\u529f!"
+
+    invoke-static {v1, v4}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+    :try_end_3
+    .catch Ljava/lang/Exception; {:try_start_3 .. :try_end_3} :catch_3
+
+    .line 81
+    nop
+
+    .end local v0    # "outPathRoot":Ljava/lang/String;
+    .end local v2    # "rootDataStream":Ljava/io/InputStream;
+    goto :goto_4
+
+    .line 79
+    :catch_3
+    move-exception v0
+
+    .line 80
+    .local v0, "e":Ljava/lang/Exception;
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v4, "rootdata.save: \u5ffd\u7565\u6216\u8fd8\u539f\u5931\u8d25 - "
+
+    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v0}, Ljava/lang/Exception;->getMessage()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-static {v1, v2}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 83
+    .end local v0    # "e":Ljava/lang/Exception;
+    :goto_4
     const-string v0, "\u6240\u6709\u5b58\u6863\u8fd8\u539f\u6d41\u7a0b\u6267\u884c\u5b8c\u6bd5\uff01"
 
     invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
     goto :goto_3
 
-    .line 76
+    .line 86
     :cond_0
     const-string v0, "SmDR: \u975e\u9996\u6b21\u542f\u52a8\uff0c\u8df3\u8fc7\u5b58\u6863\u6ce8\u5165\u3002"
 
     invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 78
+    .line 88
     :goto_3
     return-void
 .end method
